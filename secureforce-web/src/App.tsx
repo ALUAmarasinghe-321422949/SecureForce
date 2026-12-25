@@ -732,11 +732,8 @@ useEffect(() => {
         system_name: data.settings?.system_name ?? "",
         organization: data.settings?.organization ?? "",
       });
-    } catch (error) {
-      setSettingsError(error instanceof Error ? error.message : "Unable to load system settings.");
-    } finally {
-      setSettingsLoading(false);
-    }
+    } catch (error) {setSettingsError(error instanceof Error ? error.message : "Unable to load system settings.");
+    } finally {setSettingsLoading(false);}
   }
 
   async function saveSystemSettings(e: React.FormEvent<HTMLFormElement>) {
