@@ -106,6 +106,9 @@ function getAuthToken() {
     sessionStorage.getItem("secureforce_token");
 }
 
+//read-only navigation entries
+//name : text displayed and the page
+//icon : a Lucide React icon component
 const navItems = [
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "Staff", icon: Users },
@@ -118,7 +121,7 @@ const navItems = [
   { name: "Notifications", icon: Bell },
   { name: "Settings", icon: Settings },
   { name: "Emergency Alerts", icon: AlertTriangle },
-] as const;
+] as const; 
 
 
 function App() {
