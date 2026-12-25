@@ -266,7 +266,33 @@ function shiftRotaDate(direction: -1 | 1) {
   });
 }
 
+function shiftScheduleDate(direction: -1 | 1) {
+  setRotaView("Week");
+  setRotaCurrentDate(current => {
+    const next = new Date(current);
+    next.setDate(next.getDate() + direction * 7);
+    return next;
+  });
+}
 
+function getRotaDateRange() {
+  const start = new Date(rotaCurrentDate);
+  const end = new Date(rotaCurrentDate);
+
+  if (rotaView === "Week") {
+    const daysFromMonday = (start.getDay() + 6) % 7;
+    start.setDate(start.getDate() - daysFromMonday);
+    end.setTime(start.getTime());
+    end.setDate(start.getDate() + 6);
+  } else {
+    start.setDate(1);
+    end.setMonth(end.getMonth() + 1, 0);
+  }
+
+  start.setHours(0, 0, 0, 0);
+  end.setHours(23, 59, 59, 999);
+  return { start, end };
+}
 
 function formatRotaDate(date: Date) {
   return date.toLocaleDateString("en-GB", {
